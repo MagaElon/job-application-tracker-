@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>BGULZHIG | AI Job Tracker</title>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-blue-700">AI Job Application Tracker</h1>
+        
+        <form action="/" method="POST" class="bg-white p-6 rounded shadow mb-8">
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <input type="text" name="company" placeholder="Company" required class="border p-2 rounded">
+                <input type="text" name="title" placeholder="Job Title" required class="border p-2 rounded">
+            </div>
+            <textarea name="description" placeholder="Paste Job Description..." required class="border p-2 w-full h-24 mb-4"></textarea>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded font-bold">Analyze & Save</button>
+        </form>
+
+        <div class="grid gap-4">
+            {% for job in jobs %}
+            <div class="bg-white p-4 rounded shadow flex justify-between items-center">
+                <div>
+                    <h2 class="text-xl font-bold">{{ job.company }}</h2>
+                    <p class="text-gray-600">{{ job.title }} | <span class="text-green-600 font-bold">Match: {{ job.match_score }}</span></p>
+                    <p class="text-sm text-gray-500">Skills: {{ job.top_skills }}</p>
+                </div>
+                <a href="/delete/{{ job.id }}" class="text-red-500 hover:text-red-700 font-bold">Delete</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
